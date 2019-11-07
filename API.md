@@ -1,8 +1,10 @@
 # Hearken API V1 Documentation
 
-General Request Format
+## General Request Format
 
-Endpoint: `https://api.wearehearken.com/api/v1/questions`
+Base URL: `https://api.wearehearken.com/api/v1/questions`
+
+Only HTTPS connections are allowed.
 
 ## Authentication
 
@@ -19,7 +21,7 @@ API Keys are scoped to the permissions of the EMS user that owns the key.
 In the near future it will be possible to further constrain these permissions.
 
 ## Errors
-The following Error codes will be returned from the API
+The following Error codes may be returned from the API
 
 * 401 Not Authorized - when request does not have valid credentials
 * 403 Forbidden - when user is not allowed to perform the requested action
@@ -41,21 +43,20 @@ Request parameters should be sent as query string parameters. Some common reques
 
 ## Response Format
 
-### Response Collection Format
+### Example Response Collection
 ```javascript
 {
     "_type": "collection",
     "total_objects": 229,
     "offset": 0,
     "data": [ 
-      // list of questions here...
+      // list of items here...
     ],
     "limit": 30,
     "next_page": "https://api.wearehearken.com/api/v1/questions?_limit=30&_offset=30"
 }
 ```
-
-The `total_objects` key will note the total number of objects, that match the given query, regardless of whether `_offset` or `_limit` have been specified.
+The `total_objects` key contains total number of objects, that match the given query, regardless of whether `_offset` or `_limit` have been specified.
 
 The `offset` and `limit` keys are provided to make it easy to calculate pagination interfaces
 
@@ -77,7 +78,7 @@ The `data` key contains an array of question results (See "Format of Questions" 
 - `created_at_gt` - created_at is greater than given value
 - `created_at_lt` - created_at is less than given value
 
-### Format of Questions
+### Format of Individual Question Response
 ```json
 {
   "id": 12345678,
