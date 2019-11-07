@@ -2,7 +2,7 @@
 
 ## General Request Format
 
-Base URL: `https://api.wearehearken.com/api/v1/questions`
+Base URL: `https://api.wearehearken.com/api/v1/`
 
 Only HTTPS connections are allowed.
 
@@ -60,10 +60,14 @@ The `total_objects` key contains total number of objects, that match the given q
 
 The `offset` and `limit` keys are provided to make it easy to calculate pagination interfaces
 
-The `data` key contains an array of question results (See "Format of Questions" below)
+The `data` key contains an array of result items (See below for individual formats)
 
 
 ## Questions
+
+Endpoint: `https://api.wearehearken.com/api/v1/questions`
+
+Method: `GET`
 
 ### Question Request Parameters
 `organization_id` - Limit results to the given comma-separated list of organization IDs. By default, questions from all accessible organizations will be returned
