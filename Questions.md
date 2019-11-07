@@ -52,3 +52,86 @@ Request parameters should be sent as query string parameters.
 - `created_at_lte` - created_at is less than or equal to given value
 - `created_at_gt` - created_at is greater than given value
 - `created_at_lt` - created_at is less than given value
+
+## Response Format
+
+### Response Collection Format
+```javascript
+{
+    "_type": "collection",
+    "total_objects": 229,
+    "offset": 0,
+    "data": [ 
+      // list of questions here...
+    ],
+    "limit": 30,
+    "next_page": "https://api.wearehearken.com/api/v1/questions?_limit=30&_offset=30"
+}
+```
+
+The `total_objects` key will note the total number of objects, that match the given query, regardless of whether `_offset` or `_limit` have been specified.
+
+The `offset` and `limit` keys are provided to make it easy to calculate pagination interfaces
+
+The `data` key contains an array of question results (See "Format of Questions" below)
+
+### Format of Questions
+```json
+{
+  "id": 12345678,
+  "prompt": "What do you wonder about running for Congress that you'd like Jenny to cover on the podcast? ",
+  "embed_name": "API Demonstration Embed",
+  "name": "Jenn",
+  "email": "jennifer.brandel@example.com",
+  "opt_in_response": true,
+  "anonymous": false,
+  "display_text": "I wonder what the stats are on beating an incumbent based on age of population?  ",
+  "original_text": "I wonder what the stats are on beating an incumbent based on age of population?  ",
+  "approved": false,
+  "deleted": false,
+  "organization": {
+    "id": 2,
+    "name": "API Exmaple",
+    "slug": "api-example",
+    "_type": "organization",
+    "created_at": 1429064494000,
+    "updated_at": 1509740787769
+  },
+  "question_status": {
+    "id": 123,
+    "name": "New",
+    "_type": "question_status",
+    "created_at": 1468430366771,
+    "updated_at": 1468430366771
+  },
+  "lists": {
+    "_type": "collection",
+    "total_objects": 1,
+    "offset": 0,
+    "data": [
+      {
+        "id": 12345,
+        "name": "API Example List",
+        "question_count": 1,
+        "_type": "list",
+        "created_at": 1570451318186,
+        "updated_at": 1570451318186
+      }
+    ],
+    "limit": 10
+  },
+  "postcode": "98121",
+  "source": "prompt_embed:123",
+  "custom_fields": [
+    {
+      "name": "Postal Code",
+      "value": "98121",
+      "type": "postal_code",
+      "required": true
+    }
+  ],
+  "created_at": 1572561753652,
+  "updated_at": 1572561753652,
+  "_type": "question"
+}
+```
