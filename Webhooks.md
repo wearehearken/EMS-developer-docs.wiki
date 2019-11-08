@@ -1,4 +1,10 @@
 # Webhooks
+EMS provides webhook support for integrating Hearken data with other systems.
+
+## Setting up a webhook
+We are working on setting up a self-serve UI for webhooks. But until then, please reach out to support@wearehearken.com to see how you can integrate your webhooks.
+
+## Schema
 
 All EMS webhooks have the following fields
 
