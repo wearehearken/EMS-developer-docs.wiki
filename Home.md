@@ -4,7 +4,7 @@ ___
 This wiki contains documentation for Hearken Engagement Management System APIs and webhooks.
 
 * [[API]]
-  * [[Questions|API#questions-api]]
+  * [[Questions|API#questions]]
   * [[Audience members]]
   * [[Opt-in list]]
   * [[Votes]]
