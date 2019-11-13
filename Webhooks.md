@@ -50,6 +50,7 @@ The payload for `organization_audience_member` contains the following properties
 | `id`                	| Unique identifier for the audience member in your organization        	|
 | `name`              	| Audience member's name if available                                   	|
 | `email `            	| Email address                                                         	|
+| `metadata `           | Metadata or external IDs such as list id from your email service to help with integration             |    
 | `earliest_activity` 	| Unix timestamp for the first recorded activity by the audience member 	|
 | `latest_activity`   	| Unix timestamp for the last recorded activity by the audience member  	|
 | `opt_in_lists `     	| An array of opt-in list objects. See table below for more info        	|
