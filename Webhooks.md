@@ -88,7 +88,7 @@ The payload for `organization_audience_member` contains the following properties
       {
         "id": 2345,
         "name": "Daily briefing newsletter",
-        "meta": "daily_briefing",
+        "metadata": "daily_briefing",
         "earliest_opt_in": 1572464410,
         "latest_opt_in": 1572464410,
         "latest_opt_in_text": "Send me the daily briefing"
@@ -107,7 +107,7 @@ The payload for `organization_audience_member` contains the following properties
     "votes_cast": 0,
     "vote_counted": 0
   },
-  "retry_count": 0,
+  "_retry_count": 0,
   "id": 5678,
   "_created_at": 1572464410
 }
