@@ -24,7 +24,7 @@ All EMS webhooks have the following fields
   "_event": "new_question",
   "_type": "question",
   "organization_name": "Hearken",
-  "payload": {},
+  "payload": {...},
   "retry_count": 0,
   "id": 1,
   "_created_at": 1572464410
