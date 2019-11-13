@@ -49,8 +49,7 @@ The payload for `organization_audience_member` contains the following properties
 |---------------------	|-----------------------------------------------------------------------	|
 | `id`                	| Unique identifier for the audience member in your organization        	|
 | `name`              	| Audience member's name if available                                   	|
-| `email `            	| Email address                                                         	|
-| `metadata `           | Metadata or external IDs such as list id from your email service to help with integration             |    
+| `email `            	| Email address                                                         	|  
 | `earliest_activity` 	| Unix timestamp for the first recorded activity by the audience member 	|
 | `latest_activity`   	| Unix timestamp for the last recorded activity by the audience member  	|
 | `opt_in_lists `     	| An array of opt-in list objects. See table below for more info        	|
@@ -67,7 +66,7 @@ The payload for `organization_audience_member` contains the following properties
 |----------------------	|---------------------------------------------------------------------------------------------------------------------------------------------------	|
 | `id`                 	| Unique identifier for the opt-in list                                                                                                             	|
 | `name`               	| Name of the list                                                                                                                                  	|
-| `meta`               	| Any metadata associated with the list. This field can be used to store external ids or information needed to map opt-in lists to external systems 	|
+| `metadata`           	| Any metadata associated with the list. This field can be used to store external ids or information needed to map opt-in lists to external systems 	|
 | `earliest_opt_in`    	| Unix timestamp for the first time the audience member opted in to the list                                                                        	|
 | `latest_opt_in`      	| Unix timestamp for the most recent time the audience member opted in to the list                                                                  	|
 | `latest_opt_in_text` 	| The most recent text associated with the opt-in checkbox on the embed                                                                             	|
