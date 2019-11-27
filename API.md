@@ -142,3 +142,60 @@ Method: `GET`
   "_type": "question"
 }
 ```
+
+## Audience Members
+
+Endpoint: `https://api.wearehearken.com/api/v1/audience_members`
+
+Method: `GET`
+
+### Audience Member Request Parameters
+
+`organization_id` - **REQUIRED.** Limit results to the given organization ID.
+
+`optin_list_id` - limit results to audience members given opt-in list ID. Only single values allowed.
+
+`_limit`, `_offset`, and `_select` behave normally.
+
+#### Sorting
+Sorting is available on any combination of the following fields, by passing comma-separated 
+field names in the `_sort` query parameter. 
+
+`created_at`, `first_activity_at`, `last_activity_at`, `question_count`, `vote_count`, `opt_in_list_membership_count`
+
+Sorting is ascending by default. Descending sort on a column is available by prepending a `-` to the column name.
+
+**Example:** Retrieve audience members from organization 123, sorted by decreasing question count, 
+then by earliest activity: `?organization_id=123&_sort=-question_count,first_activity_at`
+
+#### Timestamps
+Filter by timestamps, given as milliseconds since midnight on January 1st, 1970.
+Ranges and inequalities may be specified by providing one or more of the following keys:
+
+- `<name>` (no suffix) - `<name>` is equal to the given value
+- `<name>_gte` - `<name>` is greater than or equal to given value
+- `<name>_lte` - `<name>` is less than or equal to given value
+- `<name>_gt` - `<name>` is greater than given value
+- `<name>_lt` - `<name>` is less than given value
+
+The following timestamp fields are recognized:
+
+- `created_at` - creation date
+- `first_activity_at` - time of first activity by this audience member, within the restrictions of the current query
+- `last_activity_at` - time of last activity by this audience member, within the restrictions of the current query
+
+#### Counts
+Filter by counts, given as an integer.
+Ranges and inequalities may be specified by providing one or more of the following keys:
+
+- `<name>` (no suffix) - `<name>` is equal to the given value
+- `<name>_gte` - `<name>` is greater than or equal to given value
+- `<name>_lte` - `<name>` is less than or equal to given value
+- `<name>_gt` - `<name>` is greater than given value
+- `<name>_lt` - `<name>` is less than given value
+
+The following count fields are recognized:
+
+- `question_count` - count of questions asked by this audience member
+- `vote_count` - count of votes cast by this audience member
+- `opt_in_list_membership_count` - count of opt-in list memberships
