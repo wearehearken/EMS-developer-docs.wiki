@@ -197,3 +197,20 @@ The following count fields are recognized:
 - `question_count` - count of questions asked by this audience member
 - `vote_count` - count of votes cast by this audience member
 - `opt_in_list_membership_count` - count of opt-in list memberships
+
+#### Format of Individual Audience Member Resposne
+
+```json
+{
+  "id": 12345,
+  "email": "jane.doe@example.com",
+  "question_count": 3,
+  "vote_count": 2,
+  "opt_in_list_membership_count": 0,
+  "first_activity_at": 1520358715522,
+  "last_activity_at": 1572388670494,
+  "_type": "organization_audience_member",
+  "created_at": 1520358715522,
+  "updated_at": 1572388670494
+},
+```
