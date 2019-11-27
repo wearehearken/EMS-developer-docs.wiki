@@ -145,7 +145,7 @@ Method: `GET`
 
 ## Audience Members
 
-Endpoint: `https://api.wearehearken.com/api/v1/audience_members`
+Endpoint: `https://api.wearehearken.com/api/v1/organizations/<organization_id>/audience_members`
 
 Method: `GET`
 
