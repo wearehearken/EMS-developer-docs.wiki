@@ -155,8 +155,6 @@ Method: `GET`
 
 `optin_list_id` - limit results to audience members given opt-in list ID. Only single values allowed.
 
-`_limit`, `_offset`, and `_select` behave normally.
-
 #### Sorting
 Sorting is available on any combination of the following fields, by passing comma-separated 
 field names in the `_sort` query parameter. 
