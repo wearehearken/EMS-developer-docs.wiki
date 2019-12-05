@@ -153,7 +153,7 @@ Method: `GET`
 
 `organization_id` - **REQUIRED.** Limit results to the given organization ID.
 
-`optin_list_id` - limit results to audience members given opt-in list ID. Only single values allowed.
+`opt_in_list_id` - limit results to audience members given opt-in list ID. Only single values allowed.
 
 #### Sorting
 Sorting is available on any combination of the following fields, by passing comma-separated 
