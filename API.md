@@ -163,8 +163,8 @@ field names in the `_sort` query parameter.
 
 Sorting is ascending by default. Descending sort on a column is available by prepending a `-` to the column name.
 
-**Example:** Retrieve audience members from organization 123, sorted by decreasing question count, 
-then by earliest activity: `?organization_id=123&_sort=-question_count,first_activity_at`
+**Example:** Retrieve audience members sorted by decreasing question count, 
+then by earliest activity: `?_sort=-question_count,first_activity_at`
 
 #### Timestamps
 Filter by timestamps, given as milliseconds since midnight on January 1st, 1970.
