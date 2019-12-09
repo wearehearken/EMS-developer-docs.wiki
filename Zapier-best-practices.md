@@ -32,7 +32,7 @@ let body = JSON.parse(inputData.rawBody);
 
 let optInLists = body.payload.opt_in_lists;
 
-// construct the body of the new request iin any format you want
+// construct the body of the new request in any format you want
 // Here it is being rebuilt with the email added to every list
 optInLists.map(list => {
   list.email = body.payload.email
