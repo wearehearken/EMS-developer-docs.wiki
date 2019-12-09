@@ -5,19 +5,23 @@ If you are looking for a low development effort way to integrate EMS into your s
 
 Here are some of the Zapier best practices when using EMS webhooks and APIs
 
-1. Raw Hook is better than a parsed one
+### 1. Raw Hook is better than a parsed one
+
 When you set up a zap to receive a webhook, we recommend that you choose the ` Catch a raw hook` option. This will prevent Zapier from flattening any arrays that are nested. eg: Opt-in lists in audience member webhook. The `rawBody` can then be parsed into JSON using a code block.
 ```js
 let output = JSON.parse(inputData.rawBody)
 ```
 
-2. Iterating over a list
-Zapier does not provide a way to iterate over a list of objects. 
-For eg: If an audience member is opted-in to 3 opt-in lists, you might want a zap to add them to 3 mailing lists. Most CRMs and email platforms we have encountered does not accept multiple list ids.
+### 2. Iterating over a list
 
-   Zapier allows zaps to easily make HTTP calls. We recommend splitting your zaps into an `iterator` and a `data processor`. The iterator zap loops through the list and call the processor zap to process each member of the list.
+If an audience member is opted-in to 3 opt-in lists, you might want a zap to add them to 3 mailing lists. Most CRMs and email platforms we have encountered does not accept multiple list ids. So there is a need to be able to run steps of a zap for each object in the list.
 
-### Example: Iterating over an array of opt-in lists
+But, Zapier does not provide a direct way to iterate over a list of objects. Zapier, however, allows zaps to easily make HTTP calls including to the receiving hook of a different zap. You can use this feature to simulate a loop as described above.
+This set up involves setting up two zaps: an `iterator` and a `data processor`. 
+
+The iterator zap loops through the list in a code block and call the data processor zap to process each member of the list.
+
+#### Example: Iterating over an array of opt-in lists
    
 ```js
 const otherZapUrl = '{REPLACE THIS WITH YOUR PROCESSOR WEBHOOK URL}' // <-- The data processor Zap
