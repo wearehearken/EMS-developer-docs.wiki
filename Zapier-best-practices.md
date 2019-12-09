@@ -24,10 +24,16 @@ The iterator zap loops through the list in a code block and call the data proces
 #### Example: Iterating over an array of opt-in lists
    
 ```js
-const otherZapUrl = '{REPLACE THIS WITH YOUR PROCESSOR WEBHOOK URL}' // <-- The data processor Zap
+// The data processor Zap catch hook url 
+const otherZapUrl = '{REPLACE THIS WITH YOUR PROCESSOR WEBHOOK URL}'
+
+// Parse raw hook as describe in step 1
 let body = JSON.parse(inputData.rawBody);
+
 let optInLists = body.payload.opt_in_lists;
 
+// construct the body of the new request iin any format you want
+// Here it is being rebuilt with the email added to every list
 optInLists.map(list => {
   list.email = body.payload.email
   fetch(otherZapUrl, {method: 'POST', body: JSON.stringify(list)})
