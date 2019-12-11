@@ -18,7 +18,7 @@ All EMS webhooks have the following fields
 | `organization` 	| The organization object                                                                                                                                  	|
 | `payload`           	| The object that triggered the webhook                                                                                                                         	|
 
-### Example
+### General Webhook Example
 ```json
 {
   "_event": "new_question",
@@ -38,7 +38,7 @@ All EMS webhooks have the following fields
 }
 ```
 
-## Audience members webhook
+## Audience Members Webhook
 
 ### Available triggers
 
@@ -48,7 +48,7 @@ All EMS webhooks have the following fields
 | `updated_organization_audience_member` 	| Triggered when an existing audience member's details are updated. Eg: new question added 	|
 
 
-#### Payload schema
+#### Audience members payload schema
 
 The payload for `organization_audience_member` contains the following properties
 
@@ -80,7 +80,7 @@ The payload for `organization_audience_member` contains the following properties
 | `latest_opt_in_text` 	| The most recent text associated with the opt-in checkbox on the embed  
 | `_type` 	| The type of the object (`opt_in_list_membership`)                                                                              	|
 
-## Example
+## Audience Member Webhook Example
 
 ```json
 {
@@ -129,5 +129,115 @@ The payload for `organization_audience_member` contains the following properties
   "_retry_count": 0,
   "id": 5678,
   "_created_at": 1572464410
+}
+```
+
+## Questions Webhook
+
+### Available triggers
+
+| Event                                  	| Description                                                                              	|
+|----------------------------------------	|------------------------------------------------------------------------------------------	|
+| `new_question`     	| Triggered when a new question is added to your organization                       	|
+| `updated_question` 	| Triggered when an existing existing question's details are updated. Eg: question status is changed 	|
+
+
+#### Question Payload schema
+
+The payload for `question` contains the following properties
+
+| Property name       	| Description                                                           	|
+|---------------------	|-----------------------------------------------------------------------	|
+| `id`                	        | Unique identifier for the question in your organization
+| `prompt`              	| The source embed prompt  
+| `embed_name`            	| The name of the source embed       
+| `opt_in_response`            	| Boolean  
+| `anonymous`            	| Boolean   
+| `display_text`            	| Display text of question submission  
+| `original_text`            	| Original question submission text                                           	
+| `approved`            	| Boolean 
+| `deleted`            	        | Boolean
+| `embedding_page`            	| The location of the source embed         
+| `question_status`            	| The question status object    
+| `lists`            	        | An array of list objects that include the question 
+| `postcode`            	| Postcode, if available  
+| `source`            	        | The type of embed with the embed id, Eg: `prompt_embed:123` 
+| `custom_fields`            	| An array of custom fields, if available 
+| `organization_audience_member`| The audience member object, if available
+| `_type`      	                | The type of the object (`question`)           
+| `_created_at`      	        | Unix timestamp in milliseconds for when question is created          
+| `_updated_at`      	        | Unix timestamp in milliseconds for when question is updated
+
+## Question Webhook Example
+
+```json
+{
+  "_event": "new_question",
+  "_type": "new_question_webhook",
+  "organization": {
+    "id": 2,
+    "name": "Webhook Example",
+    "slug": "webhook-example",
+    "_type": "organization",
+    "created_at": 1429064494000,
+    "updated_at": 1509740787769
+  },
+  "payload": {
+    "id": 12345678,
+    "prompt": "What do you wonder about running for Congress that you'd like Jenny to cover on the podcast? ",
+    "embed_name": "Webhook Demonstration Embed",
+    "opt_in_response": true,
+    "anonymous": false,
+    "display_text": "I wonder what the stats are on beating an incumbent based on age of population?",
+    "original_text": "I wonder what the stats are on beating an incumbent based on age of population?",
+    "approved": false,
+    "deleted": false,
+    "embedding_page": "https://www.wearehearken.com/faq",
+    "question_status": {
+      "id": 123,
+      "name": "New",
+      "_type": "question_status",
+      "created_at": 1468430366771,
+      "updated_at": 1468430366771
+    },
+    "lists": {
+      "_type": "collection",
+      "total_objects": 1,
+      "offset": 0,
+      "data": [
+        {
+          "id": 12345,
+          "name": "Webhook Example List",
+          "question_count": 1,
+          "_type": "list",
+          "created_at": 1570451318186,
+          "updated_at": 1570451318186
+        }
+      ],
+      "limit": 10
+    },
+    "postcode": "98121",
+    "source": "prompt_embed:123",
+    "custom_fields": [
+      {
+        "name": "Postal Code",
+        "value": "98121",
+        "type": "postal_code",
+        "required": true
+      }
+    ],
+    "organization_audience_member": {
+      "id": 2233,
+      "name": "Art Askworthy",
+      "email": "art@askworthy.com",
+      "_type": "organization_audience_member"
+    },
+    "created_at": 1572561753652,
+    "updated_at": 1572561753652,
+    "_type": "question"
+  },
+  "_retry_count": 0,
+  "id": 5680,
+  "_created_at": 1576014410
 }
 ```
