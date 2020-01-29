@@ -3,7 +3,7 @@
 ## What are integrations?
 Hearken's Engagement Management System is a platform that enables our clients to engage with their stakeholders efficiently and at scale.
 
-Successful community building and tracking success of your engagement efforts require syncing data among various systems. For instance, you may want to sync emails of your customers who signed up for a newsletter to your email campaign system.
+Successful community building and tracking success of your engagement efforts require syncing data among various systems. For instance, you may want to sync email addresses of your customers who signed up for a newsletter to your email campaign system.
 
 We enable such data transfers and syncing via integrations.
 
