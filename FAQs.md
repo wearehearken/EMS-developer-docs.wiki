@@ -10,10 +10,12 @@ We enable such data transfers and syncing via integrations.
 ## What systems do you integrate with?
 At Hearken, we understand that our clients have preferred systems and workflows and that these systems change and adapt over time.
 
-So we designed our integrations to be agnostic of the systems that we send data to. Our integrations serve data in a format that we established. Our clients have the option of connecting the integration channels to their systems using a middleman such as Zapier or by creating a custom integration by writing their own code.
+So we designed our integrations to be agnostic of the systems that we send data to.
+
+Our integrations serve data in a format that we established. Our clients have the option of connecting the integration channels to their systems using a middleman such as Zapier or by creating a custom integration by writing their own code.
 
 ## What integrations are available?
-We have two main kinds of integrations: APIs and webhooks.
+We have two main kinds of integrations: [[APIs|API]] and [[Webhooks|Webhooks]].
 
 API allows you, our user, to request data in bulk from us. eg: All questions since yesterday, all audience members who have contributed more than 3 questions, etc.
 
