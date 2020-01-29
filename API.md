@@ -62,6 +62,7 @@ The `offset` and `limit` keys are provided to make it easy to calculate paginati
 
 The `data` key contains an array of result items (See below for individual formats)
 
+Timestamps are in UTC, given as milliseconds since midnight on January 1st, 1970.
 
 ## Questions
 
