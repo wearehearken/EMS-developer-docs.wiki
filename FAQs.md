@@ -12,7 +12,7 @@ At Hearken, we understand that our clients have preferred systems and workflows 
 
 So we designed our integrations to be agnostic of the systems that we send data to.
 
-Our integrations serve data in a format that we established. Our clients have the option of connecting the integration channels to their systems using a middleman such as Zapier or by creating a custom integration by writing their own code.
+Our integrations serve data in a format that we established. Our clients have the option of connecting the integration channels to their systems using a middleman such as [Zapier](http://zapier.com) or by creating a custom integration by writing their own code.
 
 ## What integrations are available?
 We have two main kinds of integrations: [[APIs|API]] and [[Webhooks|Webhooks]].
