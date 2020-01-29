@@ -24,9 +24,9 @@ When using an API, you use an API key in lieu of your username and password. Whi
 Webhooks, on the other hand, send a single unit of information such as one question, one vote or one audience member. With an API you request the EMS for information. But with a webhook, the EMS sends you the information you registered to receive, to a location you register with us. Just like a newsletter except the data we send in a webhook is best read by a machine. These webhooks are sent when certain events happen such as when a new question is added or one is edited. When you regsiter, you can choose what event you want to receive information about.
 
 ## What data is in these integrations?
-On the EMS we have 3 kinds of entities or data types - questions, audience members and votes. Everything else revolves around the other 3.
+On the EMS we have 3 kinds of entities or data types - questions, audience members and votes. Everything else revolves around these 3.
 
-Our integrations points are set to send info on these 3 independently. See the documentation for more info.
+Our integrations points are set to send info on these 3 independently. See [the documentation](https://github.com/wearehearken/EMS-developer-docs/wiki) for more info.
 
 ## What can I do with these integrations?
 If you have ever wondered if there is a way to connect data from the EMS into another system, then that is a possibility with our integrations.
