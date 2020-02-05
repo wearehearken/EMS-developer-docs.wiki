@@ -77,6 +77,8 @@ Method: `GET`
 
 `source` - limit results to the given source. Example: `source=prompt_embed:123` would return questions that were submitted from an embed with the ID `123`
 
+`quarantined` - (boolean) - limit results to or exclude quarantined questions. User must have the proper privileges to search by `quarantined=true`
+
 `created_at` - filter by creation time, given as milliseconds since midnight on January 1st, 1970. Ranges and inequalities may be specified by providing one or more of the following keys:
 - `created_at_gte` - created_at is greater than or equal to given value
 - `created_at_lte` - created_at is less than or equal to given value
