@@ -91,17 +91,21 @@ Method: `GET`
   "id": 12345678,
   "prompt": "What do you wonder about running for Congress that you'd like Jenny to cover on the podcast? ",
   "embed_name": "API Demonstration Embed",
-  "name": "Jenn",
-  "email": "jennifer.brandel@example.com",
+  "name": "Jane",
+  "email": "jane.doe@example.com",
   "opt_in_response": true,
   "anonymous": false,
   "display_text": "I wonder what the stats are on beating an incumbent based on age of population?  ",
   "original_text": "I wonder what the stats are on beating an incumbent based on age of population?  ",
   "approved": false,
   "deleted": false,
+  "quarantined": false,
+  "embedding_page": "https://www.wearehearken.com/faq",
+  "reporter": "Codey M.",
+  "notes": "Review this question at next planning meeting",
   "organization": {
     "id": 2,
-    "name": "API Exmaple",
+    "name": "API Example",
     "slug": "api-example",
     "_type": "organization",
     "created_at": 1429064494000,
@@ -120,7 +124,7 @@ Method: `GET`
     "offset": 0,
     "data": [
       {
-        "id": 12345,
+        "id": 1234,
         "name": "API Example List",
         "question_count": 1,
         "_type": "list",
@@ -140,6 +144,11 @@ Method: `GET`
       "required": true
     }
   ],
+  "organization_audience_member": {
+    "id": 12345,
+    "email": "jane.doe@example.com",
+    "_type": "organization_audience_member",
+  },
   "created_at": 1572561753652,
   "updated_at": 1572561753652,
   "_type": "question"
@@ -201,7 +210,7 @@ The following count fields are recognized:
 - `vote_count` - count of votes cast by this audience member
 - `opt_in_list_membership_count` - count of opt-in list memberships
 
-#### Format of Individual Audience Member Resposne
+#### Format of Individual Audience Member Response
 
 ```json
 {
@@ -209,11 +218,34 @@ The following count fields are recognized:
   "email": "jane.doe@example.com",
   "question_count": 3,
   "vote_count": 2,
-  "opt_in_list_membership_count": 0,
+  "opt_in_list_membership_count": 1,
   "first_activity_at": 1520358715522,
-  "last_activity_at": 1572388670494,
+  "last_activity_at": 1572561753652,
+  "organization": {
+    "id": 2,
+    "name": "API Example",
+    "slug": "api-example",
+    "_type": "organization",
+    "created_at": 1429064494000,
+    "updated_at": 1509740787769
+  },
+  "first_activity": "March 6, 2018",
+  "last_activity": "October 31, 2019",
+  "earliest_activity_at": 1520358715522,
+  "latest_activity_at": 1572561753652,
+  "opt_in_lists": [
+    {
+      "id": 1,
+      "name": "All newsletter opt-ins",
+      "metadata": "External CRM ID 12",
+      "earliest_opt_in_at": 1520358715522,
+      "latest_opt_in_at": 1572561753652,
+      "latest_opt_in_text": "Sign me up for your newsletter!",
+      "_type": "opt_in_list_membership"
+    }
+  ],
   "_type": "organization_audience_member",
   "created_at": 1520358715522,
-  "updated_at": 1572388670494
+  "updated_at": 1572561753652
 },
 ```
