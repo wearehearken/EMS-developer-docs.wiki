@@ -13,7 +13,7 @@ All EMS webhooks have the following fields
 | `id`                	| A numerical id associated with the webhook run                                                                                                                	|
 | `_event`            	| The name of the event that triggered the webhook. Eg: `new_organization_audience_member`                                                                      	|
 | `_type`             	| The class or type of the object in the webhook payload, Eg: `organization_audience_member_webhook`                                                                    	|
-| `_created_at`       	| Unix timestamp in seconds for when the webhook run is created                                                                                                            	|
+| `_created_at`       	| Unix timestamp in milliseconds for when the webhook run is created                                                                                                            	|
 | `_retry_count`      	| An integer starting at 0 indicating the number of attempts made to deliver this webhook. Unless specified otherwise, every webhook attempts 3 times before marking as failed. |
 | `organization` 	| The organization object                                                                                                                                  	|
 | `payload`           	| The object that triggered the webhook                                                                                                                         	|
@@ -34,7 +34,7 @@ All EMS webhooks have the following fields
   "payload": {},
   "retry_count": 0,
   "id": 1,
-  "_created_at": 1572464410
+  "_created_at": 1572464410223
 }
 ```
 
@@ -45,7 +45,7 @@ All EMS webhooks have the following fields
 | Event                                  	| Description                                                                              	|
 |----------------------------------------	|------------------------------------------------------------------------------------------	|
 | `new_organization_audience_member`     	| Triggered when a new audience member is added to your organization                       	|
-| `updated_organization_audience_member` 	| Triggered when an existing audience member's details are updated. Eg: new question added 	|
+| `updated_organization_audience_member` 	| Triggered when an existing audience member's details are updated. Eg: new question asked 	|
 
 
 #### Audience members payload schema
@@ -64,7 +64,9 @@ The payload for `organization_audience_member` contains the following properties
 | `questions_active`  	| The number of questions that were not deleted or quarantined          	|
 | `votes_cast`        	| The number of votes that were cast by the audience member             	|
 | `vote_counted`      	| The number of votes that were not deleted                             	|
-| `_type`      	        | The type of the object (`organization_audience_member`)                                      |
+| `_type`      	        | The type of the object (`organization_audience_member`)                       |
+| `created_at`      	| Unix timestamp in milliseconds for when organization audience member is created                                             |
+| `updated_at`      	| Unix timestamp in milliseconds for when organization audience member is updated
 
 ### Opt-in list schema
 
@@ -124,11 +126,13 @@ The payload for `organization_audience_member` contains the following properties
     "questions_active": 1,
     "votes_cast": 0,
     "vote_counted": 0,
-    "_type": "organization_audience_member"
+    "_type": "organization_audience_member",
+    "created_at": 1572464410321,
+    "updated_at": 1572464410321
   },
   "_retry_count": 0,
   "id": 5678,
-  "_created_at": 1572464410
+  "_created_at": 1572464410987
 }
 ```
 
@@ -157,7 +161,10 @@ The payload for `question` contains the following properties
 | `original_text`            	| Original question submission text                                           	
 | `approved`            	| Boolean 
 | `deleted`            	        | Boolean
-| `embedding_page`            	| The location of the source embed         
+| `quarantined`            	| Boolean
+| `embedding_page`            	| The location of the source embed  
+| `reporter`            	| The reporter, if assigned  
+| `notes`            	        | Notes, if available   
 | `question_status`            	| The question status object    
 | `lists`            	        | An array of list objects that include the question 
 | `postcode`            	| Postcode, if available  
@@ -172,8 +179,8 @@ The payload for `question` contains the following properties
 
 ```json
 {
-  "_event": "new_question",
-  "_type": "new_question_webhook",
+  "_event": "updated_question",
+  "_type": "question_webhook",
   "organization": {
     "id": 2,
     "name": "Webhook Example",
@@ -192,7 +199,10 @@ The payload for `question` contains the following properties
     "original_text": "I wonder what the stats are on beating an incumbent based on age of population?",
     "approved": false,
     "deleted": false,
+    "quarantined": false,
     "embedding_page": "https://www.wearehearken.com/faq",
+    "reporter": "Codey M.",
+    "notes": "Review this question at next planning meeting",
     "question_status": {
       "id": 123,
       "name": "New",
@@ -238,6 +248,6 @@ The payload for `question` contains the following properties
   },
   "_retry_count": 0,
   "id": 5680,
-  "_created_at": 1576014410
+  "_created_at": 1576014410223
 }
 ```
