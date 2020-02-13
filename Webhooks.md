@@ -251,7 +251,7 @@ The payload for `question` contains the following properties
   "_created_at": 1576014410223
 }
 ```
-## Vote Webhook
+## Votes Webhook
 
 ### Available triggers
 
