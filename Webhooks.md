@@ -251,3 +251,84 @@ The payload for `question` contains the following properties
   "_created_at": 1576014410223
 }
 ```
+## Vote Webhook
+
+### Available triggers
+
+| Event                                  	| Description                                                                              	|
+|----------------------------------------	|------------------------------------------------------------------------------------------	|
+| `new_vote`     	| Triggered when a new vote is added to your organization                       	|
+| `updated_vote` 	| Triggered when an existing vote's details are updated. Eg: audience member information is added to the vote, or the vote is marked as suspicious	|
+
+
+#### Audience members payload schema
+
+The payload for `vote` contains the following properties
+
+| Property name       	| Description                                                           	|
+|---------------------	|-----------------------------------------------------------------------	|
+| `id`                	| Unique identifier for the vote in your organization        	|
+| `opt_in_text`         | Opt in text, if available                                   	|
+| `opt_in_response`            	| Opt in response, if available                                                        	|  
+| `deleted` 	| Boolean 	|
+| `marked_as_suspicious`   	| Boolean	|
+| `voting_round `     	| The voting round object       	|
+| `question`   	| The question object that was voted for       	|
+| `source`  	| The embed type and ID         	|
+| `organization_audience_member`        	| The organization audience member object, if available             	|
+| `_type`      	        | The type of the object (`vote`)                       |
+| `created_at`      	| Unix timestamp in milliseconds for when the vote is created                                             |
+| `updated_at`      	| Unix timestamp in milliseconds for when the vote is updated
+
+## Vote Webhook Example
+
+```json
+{
+  "_event": "updated_vote",
+  "_type": "vote_webhook",
+  "organization": {
+    "id": 2,
+    "name": "Webhook Example",
+    "slug": "webhook-example",
+    "_type": "organization",
+    "created_at": 1429064494000,
+    "updated_at": 1509740787769
+  },
+  "payload": {
+    "id": 12345,
+    "opt_in_text": "Sign me up for your newsletter!",
+    "opt_in_response": true,
+    "deleted": false,
+    "marked_as_suspicious": false,
+    "voting_round": {
+      "id": 456,
+      "question_count": 3,
+      "name": "What Should We Investigate Next?",
+      "vote_count": 54,
+      "starts_at": 1575187200000,
+      "ends_at": 1608796799999,
+      "_type": "voting_round",
+      "created_at": 1575922399387,
+      "updated_at": 1579106631459
+    },
+    "question": {
+      "id": 54321,
+      "display_text": "Where will the next train station be built?",
+      "_type": "question"
+    },
+    "source": "voting_embed:11",
+    "organization_audience_member": {
+      "id": 2233,
+      "email": "art@askworthy.com",
+      "_type": "organization_audience_member",
+      "name": null,
+    },
+    "_type": "vote",
+    "created_at": 1581444199281,
+    "updated_at": 1581444218898
+  },
+  "_retry_count": 0,
+  "id": 5690,
+  "_created_at": 1581444218993
+}
+```
