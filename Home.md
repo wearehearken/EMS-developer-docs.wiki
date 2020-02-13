@@ -11,7 +11,7 @@ This wiki contains documentation for Hearken Engagement Management System APIs a
 * [[Webhooks|Webhooks]]
   * [[Questions|Webhooks#questions-webhook]] 
   * [[Audience members|Webhooks#audience-members-webhook]]
-  * [[Votes]]
+  * [[Votes|Webhooks#votes-webhook]]
 
 * [[Miscellaneous]]
   * [[Zapier best practices]]
