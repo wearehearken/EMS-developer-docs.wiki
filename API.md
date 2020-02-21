@@ -18,7 +18,7 @@ Header Format: `Authorization: Bearer <api-key>`
 
 ### Getting an API Key
 API Keys are scoped to the permissions of the EMS user that owns the key. 
-In the near future it will be possible to further constrain these permissions.
+In the future it will be possible to further constrain these permissions.
 
 ## Errors
 The following Error codes may be returned from the API
@@ -66,6 +66,8 @@ Timestamps are in UTC, given as milliseconds since midnight on January 1st, 1970
 
 ## Questions
 
+### Listing
+
 Endpoint: `https://api.wearehearken.com/api/v1/questions`
 
 Method: `GET`
@@ -100,7 +102,6 @@ Method: `GET`
   "approved": false,
   "deleted": false,
   "quarantined": false,
-  "embedding_page": "https://www.wearehearken.com/faq",
   "reporter": "Codey M.",
   "notes": "Review this question at next planning meeting",
   "organization": {
@@ -154,6 +155,26 @@ Method: `GET`
   "_type": "question"
 }
 ```
+
+### Updating
+
+Endpoint: `https://api.wearehearken.com/api/v1/questions/<id>`
+
+Method: `PATCH`
+
+### Allowed Request body parameters
+
+Only send the fields that you need to update. The user associated with the API key must have appropriate permissions.
+
+`quarantined` - Boolean. Whether or not this question should be considered quarantined.
+
+`deleted` - Boolean. Whether or not this question should be considered deleted.
+
+`approved` - Boolean. When moderation is in effect, setting to `true` will approve this question.
+
+### Response
+
+On success, the API will return a `200` status along with the serialized output of the updated record.
 
 ## Audience Members
 
@@ -249,3 +270,115 @@ The following count fields are recognized:
   "updated_at": 1572561753652
 },
 ```
+
+## Quarantine Settings
+
+Quarantine Settings are per-EMS settings that can be applied to `text` (submission text), `ip` (client IP address), and `email` (submitter's email address) fields. 
+
+### Listing
+
+Endpoint: `/api/v1/organizations/<organization_id>/quarantine_settings`
+
+Method: `GET`
+
+### Response Format:
+```json
+{
+    "_type": "collection",
+    "total_objects": 3,
+    "offset": 0,
+    "limit": 10,
+    "data": [
+        {
+            "_type": "organization_quarantine_setting",
+            "organization": {
+                "_type": "organization",
+                "created_at": 1580831134772,
+                "updated_at": 1581459626449,
+                "id": 1,
+                "name": "Demo Website",
+                "slug": "demo-website"
+            },
+            "words": [
+                "new",
+                "text",
+                "words"
+            ],
+            "use_list": "custom",
+            "id": "text",
+            "enabled": true
+        },
+        {
+            "_type": "organization_quarantine_setting",
+            "organization": {
+                "_type": "organization",
+                "created_at": 1580831134772,
+                "updated_at": 1581459626449,
+                "id": 1,
+                "name": "Demo Website",
+                "slug": "demo-website"
+            },
+            "words": [],
+            "use_list": "default",
+            "id": "ip",
+            "enabled": false
+        },
+        {
+            "_type": "organization_quarantine_setting",
+            "organization": {
+                "_type": "organization",
+                "created_at": 1580831134772,
+                "updated_at": 1581459626449,
+                "id": 1,
+                "name": "Demo Website",
+                "slug": "demo-website"
+            },
+            "words": [],
+            "use_list": "default",
+            "id": "email",
+            "enabled": false
+        }
+    ]
+}
+```
+
+### Updating
+
+Endpoint: `/api/v1/organizations/<organization_id>/quarantine_settings/<id>`
+
+Method: `PATCH`
+
+**Note:** The `id` field for a quarantine setting is a string, such as `ip`, `text`, `email`, not a numeric id.
+
+The following fields may be specified in the request body:
+
+`words` - a list of words to look for in the given field(s) that will mark the submission as quarantined
+
+`use_list` - one of `default` or `custom`. Specifying `default` will undo any custom word list you have provided and fall back to the system default.
+
+`enabled` - whether to enable or disable matching for the field refernced by `id`. If `words` is not specified, does not update the word list.
+
+Example: incoming submissions with any of the words spam, href, and http will be marked quarantined
+```json
+PATCH /api/v1/organizations/12345/quarantine_settings/text
+
+{ "enabled": true, "words": ["spam", "href", "http"], "use_list":"custom" }
+```
+
+Example: use the default/system email address matchlist for incoming submissions
+```json
+PATCH /api/v1/organizations/12345/quarantine_settings/email
+
+{ "use_list":"default" }
+```
+
+Example: turn off matching for ip addresses on incoming submissions
+```json
+PATCH /api/v1/organizations/12345/quarantine_settings/ip
+
+{ "enabled": false }
+```
+
+#### Response
+
+Upon successful update, a `200` status will be returned, along with the updated record. Otherwise, an error will be returned.
