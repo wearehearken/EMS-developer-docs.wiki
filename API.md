@@ -102,6 +102,8 @@ Method: `GET`
   "approved": false,
   "deleted": false,
   "quarantined": false,
+  "hidden": false,
+  "source_url": "https://www.wearehearken.com/faq",
   "reporter": "Codey M.",
   "notes": "Review this question at next planning meeting",
   "organization": {
