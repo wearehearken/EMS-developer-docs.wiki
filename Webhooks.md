@@ -162,7 +162,8 @@ The payload for `question` contains the following properties
 | `approved`            	| Boolean 
 | `deleted`            	        | Boolean
 | `quarantined`            	| Boolean
-| `embedding_page`            	| The location of the source embed  
+| `hidden`            	        | Boolean
+| `source_url`            	| The location of the source embed  
 | `reporter`            	| The reporter, if assigned  
 | `notes`            	        | Notes, if available   
 | `question_status`            	| The question status object    
@@ -200,7 +201,8 @@ The payload for `question` contains the following properties
     "approved": false,
     "deleted": false,
     "quarantined": false,
-    "embedding_page": "https://www.wearehearken.com/faq",
+    "hidden": false,
+    "source_url": "https://www.wearehearken.com/faq",
     "reporter": "Codey M.",
     "notes": "Review this question at next planning meeting",
     "question_status": {
