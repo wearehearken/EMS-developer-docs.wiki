@@ -168,6 +168,7 @@ The payload for `question` contains the following properties
 | `notes`            	        | Notes, if available   
 | `question_status`            	| The question status object    
 | `lists`            	        | An array of list objects that include the question 
+| `answers`            	        | An array of answer objects, if available 
 | `postcode`            	| Postcode, if available  
 | `source`            	        | The type of embed with the embed id, Eg: `prompt_embed:123` 
 | `custom_fields`            	| An array of custom fields, if available 
@@ -224,6 +225,22 @@ The payload for `question` contains the following properties
           "_type": "list",
           "created_at": 1570451318186,
           "updated_at": 1570451318186
+        }
+      ],
+      "limit": 10
+    },
+    "answers": {
+      "_type": "collection",
+      "total_objects": 1,
+      "offset": 0,
+      "data": [
+        {
+          "id": 4321,
+          "label": "Example Answer",
+          "url": "https://www.wearehearken.com/resources",
+          "_type": "answer",
+          "created_at": 1588110005285,
+          "updated_at": 1588110005285
         }
       ],
       "limit": 10
